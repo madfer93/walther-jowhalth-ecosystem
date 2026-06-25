@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NavBar from "../NavBar";
-import { BlogSection, Footer } from "../page";
+import BlogContent from "./BlogContent";
+import { Footer } from "../page";
 
 export const metadata: Metadata = {
   title: "Columnas de Opinión — Dr. Walther Parrado | Desde el Corazón de Sucre",
@@ -26,7 +27,7 @@ export default function BlogPage() {
       }}
     >
       <NavBar />
-      <BlogSection />
+      <BlogContent />
       <Footer />
     </main>
   );

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import NavBar from "../NavBar";
 import SchedulingSection from "../SchedulingSection";
-import { ContactSection, Footer } from "../page";
+import ContactContent from "./ContactContent";
+import { Footer } from "../page";
 
 export const metadata: Metadata = {
   title: "Agendar Cita & Contacto — Dr. Walther Parrado | Consultoría Élite",
@@ -27,7 +28,7 @@ export default function ContactPage() {
     >
       <NavBar />
       <SchedulingSection />
-      <ContactSection />
+      <ContactContent />
       <Footer />
     </main>
   );

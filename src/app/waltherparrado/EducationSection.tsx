@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-const educationResources = [
+const defaultEducationResources = [
   {
     id: "liderazgo-educativo",
     title: "Gerencia y Liderazgo Educativo",
@@ -50,8 +50,25 @@ const educationResources = [
 ];
 
 export default function EducationSection() {
+  const [educationResources, setEducationResources] = useState<any[]>(defaultEducationResources);
   const [activeCourse, setActiveCourse] = useState<any>(null);
   const [expandedModule, setExpandedModule] = useState<number | null>(0);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedEducation = localStorage.getItem('walther_education_data');
+      if (savedEducation) {
+        try {
+          const parsed = JSON.parse(savedEducation);
+          if (Array.isArray(parsed)) {
+            setEducationResources(parsed);
+          }
+        } catch (e) {
+          console.error('Error parsing education data from localStorage', e);
+        }
+      }
+    }
+  }, []);
 
   // Prevent background scroll when modal is open
   useEffect(() => {

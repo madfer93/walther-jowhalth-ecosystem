@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NavBar from "../NavBar";
-import { AboutSection, AwardsSection, Footer } from "../page";
+import AboutContent from "./AboutContent";
+import { Footer } from "../page";
 
 export const metadata: Metadata = {
   title: "Sobre Mí — Dr. Walther Parrado | Liderazgo y Gestión Educativa",
@@ -26,8 +27,7 @@ export default function AboutPage() {
       }}
     >
       <NavBar />
-      <AboutSection />
-      <AwardsSection />
+      <AboutContent />
       <Footer />
     </main>
   );

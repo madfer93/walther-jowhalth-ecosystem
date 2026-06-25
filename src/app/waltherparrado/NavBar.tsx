@@ -65,14 +65,14 @@ export default function NavBar() {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {menuItems.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               id={`nav-${item.label.toLowerCase().replace(/ /g, '-')}`}
               className="nav-link"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <a
             id="nav-whatsapp"
@@ -126,14 +126,14 @@ export default function NavBar() {
       >
         <div className="flex flex-col px-6 py-4 space-y-4">
           {menuItems.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               onClick={() => setIsOpen(false)}
               className="text-gray-400 hover:text-white text-sm font-semibold tracking-wide transition-colors py-1"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <a
             href="https://api.whatsapp.com/send?phone=573133296509&text=Hola%20Dr.%20Walther%2C%20me%20comunico%20desde%20su%20sitio%20web."

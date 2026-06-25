@@ -181,14 +181,14 @@ function HeroSection() {
           {/* Heading */}
           <h1
             style={{
-              fontSize: "clamp(3rem, 6vw, 4.5rem)",
+              fontSize: "clamp(2.4rem, 8vw, 4.5rem)",
               fontWeight: "900",
               lineHeight: 1.05,
               color: "#f0f4ff",
               letterSpacing: "-0.03em",
             }}
           >
-            Walther
+            Walther <br className="md:hidden" />
             <span style={{ color: "#22d3ee" }}>Parrado</span>
           </h1>
 
@@ -349,7 +349,7 @@ function HeroSection() {
   );
 }
 
-function AboutSection() {
+export function AboutSection() {
   return (
     <section
       id="sobre-mi"
@@ -546,7 +546,7 @@ function MediaSection() {
   );
 }
 
-function BlogSection() {
+export function BlogSection() {
   return (
     <section
       id="blog"
@@ -714,7 +714,7 @@ function BlogSection() {
 }
 
 
-function ContactSection() {
+export function ContactSection() {
   return (
     <section
       id="contacto"
@@ -872,7 +872,7 @@ function ContactSection() {
   );
 }
 
-function Footer() {
+export function Footer() {
   return (
     <footer
       id="footer-walther"
@@ -941,7 +941,7 @@ function Footer() {
 // NEW SECTIONS: AWARDS, ECOSYSTEM, PROJECTS, PUBLICATIONS
 // ─────────────────────────────────────────────
 
-function AwardsSection() {
+export function AwardsSection() {
   const awards = [
     { title: "Doctorado en Gerencia Educativa", entity: "Mención Cum Laude", year: "2019" },
     { title: "Reconocimiento a la Innovación", entity: "Ministerio TIC", year: "2021" },
@@ -1107,15 +1107,9 @@ export default function WaltherParradoHomePage() {
       <NavBar />
       <HeroSection />
       <MediaSection />
-      <AboutSection />
-      <AwardsSection />
       <FundetecCloudSection />
       <EcosystemSection />
       <PublicationsSection />
-      <BlogSection />
-      <EducationSection />
-      <SchedulingSection />
-      <ContactSection />
       <Footer />
     </main>
   );

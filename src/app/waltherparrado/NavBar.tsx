@@ -52,10 +52,12 @@ export default function NavBar() {
           </div>
           <div>
             <p style={{ color: '#f0f4ff', fontWeight: '700', fontSize: '0.95rem', lineHeight: 1.1 }}>
-              Walther Parrado
+              <span className="block md:hidden">W. Parrado</span>
+              <span className="hidden md:block">Walther Parrado</span>
             </p>
             <p style={{ color: '#64748b', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
-              EL PROPIO DE SINCELEJO
+              <span className="block md:hidden">SINCELEJO</span>
+              <span className="hidden md:block">EL PROPIO DE SINCELEJO</span>
             </p>
           </div>
         </Link>
@@ -114,7 +116,7 @@ export default function NavBar() {
       {/* Mobile Drawer */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out border-slate-800/40 ${
-          isOpen ? 'max-h-[300px] border-b border-t mt-1' : 'max-h-0 border-b-0'
+          isOpen ? 'max-h-[450px] border-b border-t mt-1' : 'max-h-0 border-b-0'
         }`}
         style={{
           background: 'rgba(8, 12, 24, 0.95)',

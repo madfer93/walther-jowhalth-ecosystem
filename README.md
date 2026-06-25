@@ -28,7 +28,9 @@ src/
 │   # Ruteo dinámico por sub-sitio:
 │   ├── waltherparrado/            # Vistas de waltherparrado.com (Sitio Personal & Blog)
 │   │   ├── page.tsx               # Landing Page del Dr. Walther
-│   │   └── blog/                  # Blog de opinión y reflexiones
+│   │   ├── blog/                  # Blog de opinión y reflexiones
+│   │   └── projects/              # Catálogo interactivo de proyectos (Projects Explorer)
+│   │       └── page.tsx           # Dashboard con buscador, categorías y expansión IA
 │   ├── jowhalthacademy/           # Vistas de jowhalthacademy.com (LMS & Embudo)
 │   │   ├── page.tsx               # Catálogo e inscripción de cursos
 │   │   ├── lms/                   # Panel de clases (cifrado Cloudflare Stream)
@@ -117,3 +119,36 @@ NEXT_PUBLIC_WHATSAPP_BOT_NUMBER=+57XXXXXXXXXX
 Los 201 assets históricos de la web de WordPress han sido descargados y optimizados a formato **WebP** para garantizar un alto rendimiento SEO.
 *   **Ruta local de assets optimizados:** `C:\Users\madfe\Downloads\waltherparrado_media_webp`
 *   Estos archivos se deben cargar al bucket público de Supabase Storage `/assets` en la fase 2.
+
+---
+
+## 📂 Catálogo de Proyectos (Projects Explorer)
+
+Hemos implementado un **Explorador de Proyectos** interactivo inspirado en `proyectos.fundetec.cloud` para listar y expandir dinámicamente los miniproyectos del ecosistema.
+
+### 📝 ¿Cómo agregar un nuevo proyecto?
+Toda la información se lee dinámicamente desde el archivo de base de datos local:
+[projects.json](file:///c:/Users/madfe/OneDrive/Documentos/GitHub/walther-jowhalth-ecosystem/src/data/projects.json)
+
+Para añadir un nuevo proyecto, simplemente agrega un objeto al array en el JSON con el siguiente formato:
+```json
+{
+  "id": "clave-unica-proyecto",
+  "title": "Nombre del Proyecto",
+  "description": "Breve descripción comercial para la tarjeta.",
+  "extendedDescription": "Descripción detallada del funcionamiento, lógica de IA o casos de uso para la vista ampliada.",
+  "category": "CATEGORIA", // Ej: AUTOMATIZACION, I.A. / ML, WEB APP, CIBERSEGURIDAD, EDUCACION
+  "stack": ["Tecnologia 1", "Tecnologia 2"],
+  "githubUrl": "https://github.com/...",
+  "demoUrl": "https://...", // Opcional
+  "author": "Nombre del Creador"
+}
+```
+
+### 🤝 Flujo de Colaboración (Manuel & Sr. Walter)
+Dado que el Sr. Walter agregará sus propios proyectos, el flujo colaborativo recomendado es:
+1. El Sr. Walter crea su cuenta de GitHub.
+2. Hace un **Fork** de este repositorio en su perfil personal de GitHub.
+3. Edita localmente el archivo `src/data/projects.json` agregando su nuevo proyecto.
+4. Envía un **Pull Request (PR)** a este repositorio principal.
+5. Al aprobar y fusionar el PR, la web en producción se actualizará de forma 100% automática con su nuevo proyecto visible en el explorador.

@@ -3,6 +3,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import projectsData from '../../../data/projects.json';
+import NavBar from '../NavBar';
+
 
 interface Project {
   id: string;
@@ -234,6 +236,7 @@ export default function ProjectsExplorerPage() {
       style={{
         background: 'linear-gradient(135deg, #0a0f1e 0%, #0d1530 50%, #0a0f1e 100%)',
         fontFamily: "'Outfit', 'Inter', sans-serif",
+        overflowX: 'hidden',
       }}
     >
       {/* Dynamic Background Glows */}
@@ -255,64 +258,7 @@ export default function ProjectsExplorerPage() {
       />
 
       {/* NAVBAR */}
-      <nav
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 50,
-          background: 'rgba(10, 15, 30, 0.85)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          borderBottom: '1px solid rgba(37, 99, 235, 0.15)',
-        }}
-      >
-        <div className="max-w-[1200px] mx-auto px-6 h-[70px] flex items-center justify-between">
-          <Link href="/waltherparrado" className="flex items-center gap-3 no-underline">
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '16px',
-                fontWeight: '800',
-                color: '#fff',
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.4)',
-              }}
-            >
-              W
-            </div>
-            <div>
-              <p style={{ color: '#f0f4ff', fontWeight: '700', fontSize: '0.95rem', lineHeight: 1.1 }}>
-                Walther Parrado
-              </p>
-              <p style={{ color: '#64748b', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
-                EL PROPIO DE SINCELEJO
-              </p>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-6">
-            <Link href="/waltherparrado" className="nav-link">
-              Volver al Inicio
-            </Link>
-            <a
-              href={githubUser ? `https://github.com/${githubUser}` : 'https://github.com/madfer93'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-              style={{ padding: '9px 18px', fontSize: '0.8rem' }}
-            >
-              Ver GitHub {githubUser ? `@${githubUser}` : 'General'}
-            </a>
-          </div>
-        </div>
-      </nav>
+      <NavBar />
 
       {/* HEADER SECTION */}
       <section className="pt-[140px] pb-[40px] px-6 relative z-10">

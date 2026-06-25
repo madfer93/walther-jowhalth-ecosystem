@@ -7,12 +7,12 @@ export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
-    { label: 'Inicio', href: '/waltherparrado#hero' },
-    { label: 'Sobre mí', href: '/waltherparrado#sobre-mi' },
+    { label: 'Inicio', href: '/waltherparrado' },
+    { label: 'Sobre mí', href: '/waltherparrado/about' },
     { label: 'Proyectos', href: '/waltherparrado/projects' },
-    { label: 'Blog', href: '/waltherparrado#blog' },
-    { label: 'Educación', href: '/waltherparrado#educacion' },
-    { label: 'Contacto', href: '/waltherparrado#contacto' },
+    { label: 'Blog', href: '/waltherparrado/blog' },
+    { label: 'Educación', href: '/waltherparrado/education' },
+    { label: 'Contacto', href: '/waltherparrado/contact' },
   ];
 
   return (

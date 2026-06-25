@@ -1,10 +1,29 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function WaltherCMS() {
   const [heroTitle, setHeroTitle] = useState("José Walther");
   const [heroSubtitle, setHeroSubtitle] = useState("Parrado Corredor");
   const [heroDescription, setHeroDescription] = useState("Consultor en gerencia educativa, director institucional y especialista en modelos pedagógicos en Sincelejo, Sucre. Más de 22 años liderando la transformación pedagógica.");
+  
+  // API & GitHub Configuration State
+  const [groqKey, setGroqKey] = useState("");
+  const [githubUser, setGithubUser] = useState("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setGroqKey(localStorage.getItem("walther_groq_key") || "");
+      setGithubUser(localStorage.getItem("walther_github_user") || "");
+    }
+  }, []);
+
+  const handleSaveConfig = () => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("walther_groq_key", groqKey);
+      localStorage.setItem("walther_github_user", githubUser);
+      alert("Configuración de APIs y GitHub guardada con éxito.");
+    }
+  };
   
   // Medios Regionales Mockup State
   const [mediaLogos, setMediaLogos] = useState([
@@ -126,6 +145,48 @@ export default function WaltherCMS() {
 
             <button style={{ backgroundColor: "#0284c7", color: "white", padding: "0.75rem 1.5rem", borderRadius: "6px", border: "none", cursor: "pointer", alignSelf: "flex-start", fontWeight: "600", marginTop: "1rem" }}>
               Guardar Medios
+            </button>
+          </div>
+        </div>
+
+        {/* API & GITHUB CONFIGURATION CMS */}
+        <div style={{ backgroundColor: "#1e293b", padding: "2rem", borderRadius: "12px", border: "1px solid #334155" }}>
+          <h2 style={{ fontSize: "1.2rem", fontWeight: "bold", marginBottom: "1.5rem", color: "#38bdf8", borderBottom: "1px solid #334155", paddingBottom: "0.5rem" }}>Configuración de APIs y GitHub</h2>
+          
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+            <div>
+              <label style={{ display: "block", marginBottom: "0.5rem", color: "#cbd5e1", fontSize: "0.9rem" }}>Groq API Key</label>
+              <input 
+                type="password" 
+                placeholder="gsk_..."
+                value={groqKey}
+                onChange={(e) => setGroqKey(e.target.value)}
+                style={{ width: "100%", padding: "0.75rem", borderRadius: "6px", backgroundColor: "#0f172a", border: "1px solid #475569", color: "white", fontFamily: "monospace" }}
+              />
+              <span style={{ fontSize: "0.75rem", color: "#64748b", marginTop: "4px", display: "block" }}>
+                Clave de API de Groq para habilitar el análisis y chat conversacional con IA en los proyectos.
+              </span>
+            </div>
+            
+            <div>
+              <label style={{ display: "block", marginBottom: "0.5rem", color: "#cbd5e1", fontSize: "0.9rem" }}>Usuario de GitHub (Sr. Walter)</label>
+              <input 
+                type="text" 
+                placeholder="Ej: jowhalth"
+                value={githubUser}
+                onChange={(e) => setGithubUser(e.target.value)}
+                style={{ width: "100%", padding: "0.75rem", borderRadius: "6px", backgroundColor: "#0f172a", border: "1px solid #475569", color: "white" }}
+              />
+              <span style={{ fontSize: "0.75rem", color: "#64748b", marginTop: "4px", display: "block" }}>
+                Usuario de GitHub donde se realizarán los forks de las plantillas. Los enlaces del portafolio se reescribirán automáticamente hacia esta cuenta.
+              </span>
+            </div>
+
+            <button 
+              onClick={handleSaveConfig}
+              style={{ backgroundColor: "#10b981", color: "white", padding: "0.75rem 1.5rem", borderRadius: "6px", border: "none", cursor: "pointer", alignSelf: "flex-start", fontWeight: "600" }}
+            >
+              Guardar Configuración
             </button>
           </div>
         </div>

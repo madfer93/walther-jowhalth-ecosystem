@@ -41,8 +41,31 @@ export default function ProjectsExplorerPage() {
   const [isSendingQuery, setIsSendingQuery] = useState(false);
   const [aiError, setAiError] = useState('');
 
-  // Cast projects JSON data
-  const projects = projectsData as Project[];
+  // Projects state initialized with local fallback
+  const [projects, setProjects] = useState<Project[]>(projectsData as Project[]);
+  const [isLoadingProjects, setIsLoadingProjects] = useState(true);
+
+  // Fetch real-time projects list from main repository
+  useEffect(() => {
+    async function fetchProjects() {
+      try {
+        const res = await fetch(
+          'https://raw.githubusercontent.com/madfer93/walther-jowhalth-ecosystem/main/src/data/projects.json'
+        );
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            setProjects(data);
+          }
+        }
+      } catch (err) {
+        console.warn('Failing to fetch real-time projects in Explorer, using local fallback:', err);
+      } finally {
+        setIsLoadingProjects(false);
+      }
+    }
+    fetchProjects();
+  }, []);
 
   // Read config on mount
   useEffect(() => {

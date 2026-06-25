@@ -53,5 +53,60 @@
     "githubUrl": "https://github.com/madfer93/guia-lms-clase",
     "demoUrl": "https://jowhalthacademy.com",
     "author": "Manuel Madrid"
+  },
+  {
+    "id": "guia-portal-empleo",
+    "title": "Guía: Portal de Empleo con IA",
+    "description": "Plantilla para un recomendador de empleo que analiza CVs en formato PDF y sugiere vacantes usando IA.",
+    "extendedDescription": "Base técnica que extrae texto de PDFs y evalúa el perfil profesional frente a requerimientos laborales a través de embeddings y emparejamiento semántico. Incluye dashboard simple.",
+    "category": "WEB APP",
+    "stack": ["React", "Node.js", "TailwindCSS", "Groq API"],
+    "githubUrl": "https://github.com/madfer93/guia-portal-empleo",
+    "demoUrl": "https://facturacion.jymtechsolutions.online",
+    "author": "Manuel Madrid"
+  },
+  {
+    "id": "guia-automatizacion-contratos",
+    "title": "Guía: Automatización de Contratos",
+    "description": "Plantilla para la generación de contratos PDF firmados digitalmente a partir de formularios web.",
+    "extendedDescription": "Boilerplate en Node.js que toma información de un formulario, genera un documento PDF formateado dinámicamente y se integra con la API de DocuSign para envío y firma digital.",
+    "category": "AUTOMATIZACION",
+    "stack": ["Node.js", "Puppeteer", "DocuSign API", "PDF-Lib"],
+    "githubUrl": "https://github.com/madfer93/guia-automatizacion-contratos",
+    "demoUrl": "https://engine.jymtechsolutions.online",
+    "author": "Manuel Madrid"
+  },
+  {
+    "id": "guia-analizador-sentimiento",
+    "title": "Guía: Analizador de Sentimiento Social",
+    "description": "API rápida en Python para evaluar el tono emocional de comentarios o menciones de marca en redes sociales.",
+    "extendedDescription": "Estructura REST en Python usando FastAPI. Emplea un modelo local de Hugging Face para clasificar textos en sentimientos positivos, negativos o neutros, con soporte para consultas concurrentes de alto volumen.",
+    "category": "AUTOMATIZACION",
+    "stack": ["FastAPI", "Python", "Hugging Face", "Transformers"],
+    "githubUrl": "https://github.com/madfer93/guia-analizador-sentimiento",
+    "demoUrl": "https://engine.jymtechsolutions.online",
+    "author": "Manuel Madrid"
+  },
+  {
+    "id": "guia-examenes-seguros",
+    "title": "Guía: Plataforma de Exámenes Segura",
+    "description": "Código base de un panel de exámenes en línea con monitorización por cámara para evitar plagios.",
+    "extendedDescription": "Proyecto LMS en Next.js. Integra WebRTC para monitorización visual en tiempo real y detección facial simple con face-api.js para alertar si el estudiante se ausenta de la pantalla o hay otra persona.",
+    "category": "EDUCACION",
+    "stack": ["Next.js", "WebRTC", "face-api.js", "TailwindCSS"],
+    "githubUrl": "https://github.com/madfer93/guia-examenes-seguros",
+    "demoUrl": "https://jowhalthacademy.com",
+    "author": "Manuel Madrid"
+  },
+  {
+    "id": "guia-tareas-blockchain",
+    "title": "Guía: Gestor de Tareas Blockchain",
+    "description": "Plantilla de aplicación descentralizada (dApp) para gestionar tareas compartidas registrando firmas en la red Ethereum.",
+    "extendedDescription": "Base de proyecto Web3. Incluye un Smart Contract básico escrito en Solidity, scripts de despliegue y una interfaz web en Solid.js para interactuar con la red mediante MetaMask.",
+    "category": "CIBERSEGURIDAD",
+    "stack": ["Solid.js", "Web3.js", "Solidity", "Smart Contracts"],
+    "githubUrl": "https://github.com/madfer93/guia-tareas-blockchain",
+    "demoUrl": "https://facturacion.jymtechsolutions.online",
+    "author": "Manuel Madrid"
   }
 ]

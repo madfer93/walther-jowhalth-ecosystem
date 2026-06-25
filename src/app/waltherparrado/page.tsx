@@ -5,6 +5,8 @@ import EducationSection from "./EducationSection";
 import SchedulingSection from "./SchedulingSection";
 import InteractiveParticles from "./InteractiveParticles";
 import NavBar from "./NavBar";
+import ProjectsPreview from "./ProjectsPreview";
+
 
 export const metadata: Metadata = {
   title: "Dr. Walther Parrado — Consultor en Gerencia & Gestión Educativa | Sincelejo",
@@ -124,17 +126,11 @@ function HeroSection() {
       />
 
       <div
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center w-full relative z-10"
         style={{
           maxWidth: "1200px",
           margin: "0 auto",
           padding: "4rem 1.5rem",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "4rem",
-          alignItems: "center",
-          width: "100%",
-          position: "relative",
-          zIndex: 2,
         }}
       >
         {/* Left — Text */}
@@ -280,34 +276,19 @@ function HeroSection() {
 
         {/* Right — Photo */}
         <div
-          className="animate-slide-right"
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            position: "relative",
-          }}
+          className="animate-slide-right w-full flex justify-center items-center relative py-8 md:py-0"
         >
           {/* Glow ring */}
           <div
-            className="animate-pulse-glow"
+            className="absolute w-[90%] md:w-[420px] aspect-square rounded-full animate-pulse-glow"
             style={{
-              position: "absolute",
-              width: "420px",
-              height: "420px",
-              borderRadius: "50%",
               background: "radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%)",
             }}
           />
           {/* Photo container */}
           <div
+            className="relative w-full max-w-[340px] md:max-w-[380px] aspect-[380/460] rounded-3xl overflow-hidden border border-blue-500/25"
             style={{
-              position: "relative",
-              width: "380px",
-              height: "460px",
-              borderRadius: "24px",
-              overflow: "hidden",
-              border: "1px solid rgba(37, 99, 235, 0.25)",
               boxShadow: "0 40px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(37,99,235,0.1)",
             }}
           >
@@ -350,15 +331,9 @@ function HeroSection() {
 
           {/* Floating badge */}
           <div
-            className="animate-float"
+            className="animate-float absolute top-[10px] right-[5%] md:right-[-10px] bg-[#0d1530]/95 border border-amber-500/30 rounded-xl"
             style={{
-              position: "absolute",
-              top: "20px",
-              right: "-10px",
               padding: "10px 16px",
-              background: "rgba(13, 21, 48, 0.95)",
-              border: "1px solid rgba(212, 168, 67, 0.3)",
-              borderRadius: "12px",
               backdropFilter: "blur(10px)",
               boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
             }}
@@ -419,24 +394,12 @@ function AboutSection() {
 
         {/* Content grid */}
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1.2fr",
-            gap: "5rem",
-            alignItems: "center",
-          }}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center"
         >
           {/* Left — Photo alternate */}
-          <div style={{ position: "relative" }}>
+          <div className="relative w-full">
             <div
-              style={{
-                borderRadius: "20px",
-                overflow: "hidden",
-                border: "1px solid rgba(37, 99, 235, 0.2)",
-                boxShadow: "0 30px 60px rgba(0, 0, 0, 0.5)",
-                position: "relative",
-                height: "500px",
-              }}
+              className="relative w-full h-[320px] sm:h-[450px] lg:h-[500px] rounded-2xl overflow-hidden border border-blue-500/20 shadow-2xl"
             >
               <Image
                 src="/walther-7.webp"
@@ -448,28 +411,10 @@ function AboutSection() {
             </div>
             {/* Decorative corner accent */}
             <div
-              style={{
-                position: "absolute",
-                top: "-15px",
-                left: "-15px",
-                width: "80px",
-                height: "80px",
-                border: "2px solid rgba(212, 168, 67, 0.3)",
-                borderRadius: "12px",
-                pointerEvents: "none",
-              }}
+              className="hidden lg:block absolute top-[-15px] left-[-15px] w-20 h-20 border-2 border-amber-500/30 rounded-xl pointer-events-none"
             />
             <div
-              style={{
-                position: "absolute",
-                bottom: "-15px",
-                right: "-15px",
-                width: "60px",
-                height: "60px",
-                border: "2px solid rgba(37, 99, 235, 0.3)",
-                borderRadius: "10px",
-                pointerEvents: "none",
-              }}
+              className="hidden lg:block absolute bottom-[-15px] right-[-15px] w-16 h-16 border-2 border-blue-500/30 rounded-xl pointer-events-none"
             />
           </div>
 
@@ -1009,7 +954,7 @@ function AwardsSection() {
         <h2 style={{ fontSize: "2rem", fontWeight: "800", color: "#f0f4ff", marginBottom: "3rem", textAlign: "center" }}>
           Premios y <span className="gradient-text-gold">Reconocimientos</span>
         </h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {awards.map((award, i) => (
             <div key={i} className="glass-card-hover" style={{ padding: "2rem", textAlign: "center", borderTop: "3px solid #d4a843" }}>
               <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>🏆</div>
@@ -1039,7 +984,7 @@ function FundetecCloudSection() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2rem", marginBottom: "4rem" }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <div style={{ background: "rgba(15, 23, 42, 0.6)", padding: "2rem", borderRadius: "16px", border: "1px solid rgba(37,99,235,0.2)", textAlign: "center" }}>
             <p style={{ fontSize: "3rem", fontWeight: "900", color: "#38bdf8", lineHeight: 1 }}>+470</p>
             <p style={{ color: "#cbd5e1", fontSize: "0.85rem", fontWeight: "600", marginTop: "0.5rem" }}>PROYECTOS OPEN SOURCE</p>
@@ -1054,10 +999,15 @@ function FundetecCloudSection() {
           </div>
         </div>
 
+        {/* Projects Preview Grid */}
+        <div style={{ marginBottom: "3rem" }}>
+          <ProjectsPreview />
+        </div>
+
         <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
           <Link href="/waltherparrado/projects" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
             <span>📂</span>
-            Abrir Projects Explorer
+            Abrir Projects Explorer Completo
           </Link>
           <a href="https://github.com/madfer93" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
@@ -1102,14 +1052,14 @@ function EcosystemSection() {
 function PublicationsSection() {
   return (
     <section id="publicaciones" style={{ padding: "6rem 1.5rem", background: "#080c18" }}>
-      <div style={{ maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))", gap: "4rem" }}>
+      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
         {/* Book */}
-        <div style={{ display: "flex", gap: "2rem", alignItems: "center", background: "rgba(37,99,235,0.05)", padding: "2rem", borderRadius: "24px", border: "1px solid rgba(37,99,235,0.15)" }}>
+        <div className="flex flex-col sm:flex-row gap-6 items-center bg-blue-900/5 p-6 sm:p-8 rounded-3xl border border-blue-500/15">
           <div style={{ width: "120px", height: "180px", background: "#1e293b", borderRadius: "8px", border: "1px solid #334155", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", position: "relative" }}>
              <Image src="/book-cover-mock.jpg" alt="Liderazgo Educativo" fill style={{objectFit: "cover"}} />
              <span style={{ color: "#94a3b8", fontSize: "0.8rem", textAlign: "center", padding: "0.5rem" }}>Portada de Libro</span>
           </div>
-          <div>
+          <div className="text-center sm:text-left">
             <h3 style={{ color: "#f0f4ff", fontSize: "1.3rem", fontWeight: "700", marginBottom: "0.5rem" }}>Liderazgo educativo en tiempos convulsivos</h3>
             <p style={{ color: "#94a3b8", fontSize: "0.9rem", marginBottom: "1.5rem" }}>Una obra fundamental para entender los retos de la educación moderna y la gestión institucional.</p>
             <button className="btn-primary" style={{ background: "#d4a843", borderColor: "#d4a843", color: "#000", padding: "0.6rem 1.2rem" }}>
@@ -1119,10 +1069,10 @@ function PublicationsSection() {
         </div>
         
         {/* Podcasts */}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "1rem" }}>
+        <div className="flex flex-col justify-center gap-4 text-center lg:text-left">
           <h3 style={{ color: "#f0f4ff", fontSize: "1.8rem", fontWeight: "800", marginBottom: "0.5rem" }}>Escucha mi <span style={{ color: "#a855f7" }}>Podcast</span></h3>
           <p style={{ color: "#94a3b8", fontSize: "1rem", marginBottom: "1rem" }}>Reflexiones en audio sobre gerencia institucional, innovación pedagógica y liderazgo educativo en Colombia.</p>
-          <div style={{ display: "flex", gap: "1rem" }}>
+          <div className="flex flex-wrap justify-center lg:justify-start gap-4">
             <a href="https://open.spotify.com/show/27Muc9kplYkdUm4gEEZbbg" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ display: "flex", alignItems: "center", gap: "0.5rem", borderColor: "#1db954", color: "#1db954" }}>
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.659.24 1.02h.061zm1.44-3.3c-.3.54-.9.66-1.38.36-3.24-1.98-8.159-2.58-11.939-1.38-.54.18-1.08-.12-1.26-.66-.18-.54.12-1.08.66-1.26 4.32-1.38 9.72-.72 13.5 1.56.54.3.66.9.42 1.38zm.12-3.48c-3.9-2.28-10.32-2.52-14.04-1.38-.66.18-1.38-.18-1.56-.84-.18-.66.18-1.38.84-1.56 4.38-1.32 11.4-.96 16.02 1.68.6.36.78 1.14.48 1.68-.36.66-1.14.78-1.74.42z"/></svg>
               Spotify
@@ -1151,6 +1101,7 @@ export default function WaltherParradoHomePage() {
         minHeight: "100vh",
         color: "#f0f4ff",
         fontFamily: "'Outfit', 'Inter', sans-serif",
+        overflowX: "hidden",
       }}
     >
       <NavBar />

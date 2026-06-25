@@ -135,9 +135,9 @@ export default function EducationSection() {
               ×
             </button>
 
-            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 350px" }}>
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px]">
               {/* Left Column: Video & Info */}
-              <div style={{ borderRight: "1px solid rgba(37, 99, 235, 0.2)", display: "flex", flexDirection: "column" }}>
+              <div className="border-b lg:border-b-0 lg:border-r border-blue-500/20 flex flex-col">
                 {/* Video Player Placeholder */}
                 <div style={{ width: "100%", aspectRatio: "16/9", background: "#000", position: "relative" }}>
                   <iframe

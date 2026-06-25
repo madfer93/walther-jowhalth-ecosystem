@@ -95,11 +95,11 @@ export default function SchedulingSection() {
         </div>
 
         <div
+          className="p-6 sm:p-12"
           style={{
             background: "#0f172a",
             borderRadius: "24px",
             border: "1px solid rgba(37, 99, 235, 0.2)",
-            padding: "3rem",
             boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
             maxWidth: "700px",
             margin: "0 auto",
@@ -292,7 +292,7 @@ export default function SchedulingSection() {
                   />
                 </div>
                 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label style={{ display: "block", color: "#cbd5e1", fontSize: "0.85rem", marginBottom: "0.5rem" }}>Correo Electrónico *</label>
                     <input
